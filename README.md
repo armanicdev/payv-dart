@@ -7,7 +7,7 @@
 Pure-Dart OpenType shaping and vector PDF generation.
 
 `payv` lays out text by executing a font's own `GSUB`/`GPOS` tables, the way
-HarfBuzz does. That is what lets it reach glyphs with no Unicode codepoint —
+HarfBuzz does. That is what lets it reach glyphs with no Unicode codepoint , 
 and it is why Kurdish Sorani comes out right.
 
 Zero runtime dependencies, no FFI, no platform channels. Runs on the VM, in
@@ -31,7 +31,7 @@ void main() async {
   final doc = PayvDocument(title: 'پەیڤ', language: 'ckb');
   final page = doc.addPage(format: PageFormat.a4);
 
-  // `x` is where the run STARTS — the right edge for RTL, the left for LTR.
+  // `x` is where the run STARTS, the right edge for RTL, the left for LTR.
   // A bilingual layout needs no conditional at the call site.
   page.text(
     'پەیڤ',
@@ -51,7 +51,7 @@ void main() async {
 }
 ```
 
-The output is real vector text — selectable, searchable, copy-pastable, sharp at
+The output is real vector text, selectable, searchable, copy-pastable, sharp at
 any zoom, and about 10 KB a page. `payv` embeds only the font you hand it, and
 only the glyphs the document actually draws.
 
@@ -75,14 +75,14 @@ for (var i = 0; i < run.length; i++) {
 ## Why it exists
 
 Dart PDF libraries render Arabic script by swapping each letter for its Unicode
-**presentation form** (`U+FB50–FDFF` / `U+FE70–FEFF`). Four letters Kurdish
+**presentation form** (`U+FB50-FDFF` / `U+FE70-FEFF`). Four letters Kurdish
 Sorani needs have no presentation form at all:
 
 | ڕ `U+0695` | ڵ `U+06B5` | ە `U+06D5` | ێ `U+06CE` |
 |:---:|:---:|:---:|:---:|
 
-Neither does the `ڵ`+`ا` ligature. A good Kurdish font supplies those shapes —
-Vazirmatn keeps them at gid 474, 839, 896 — but they are reachable only as the
+Neither does the `ڵ`+`ا` ligature. A good Kurdish font supplies those shapes , 
+Vazirmatn keeps them at gid 474, 839, 896, but they are reachable only as the
 *output of a `GSUB` lookup*, never through `cmap`. A library that resolves
 codepoints to glyphs is on the wrong side of that wall, and cannot spell this
 package's own name.
@@ -94,7 +94,7 @@ The argument in full, with measurements and prior art:
 
 | | |
 |---|---|
-| **Shaping** | `GSUB` 1–8, `GPOS` 1–9, `GDEF`, extension lookups |
+| **Shaping** | `GSUB` 1-8, `GPOS` 1-9, `GDEF`, extension lookups |
 | **Arabic** | joining state machine, `fin2`/`fin3`/`med2`, transparent marks, ZWJ/ZWNJ, tatweel |
 | **Bidi** | UAX #9, isolates and paired brackets |
 | **Fonts** | TrueType `glyf`, composites, variable fonts (`fvar`/`gvar`/`avar`/`HVAR`) with static instancing, subsetting |
@@ -106,8 +106,8 @@ Not yet: CFF/CFF2 outlines · Indic, Khmer and Myanmar shapers · tagged PDF
 
 ## Correctness
 
-Shaping is graded byte-exact against HarfBuzz — 53 corpus cases, 371 glyphs, 16
-distinct GSUB-only glyphs — plus Unicode's own `BidiTest.txt` and
+Shaping is graded byte-exact against HarfBuzz, 53 corpus cases, 371 glyphs, 16
+distinct GSUB-only glyphs, plus Unicode's own `BidiTest.txt` and
 `BidiCharacterTest.txt`. Text extraction is deliberately *not* the gate: a
 perfect `/ActualText` span can sit over completely wrong glyphs.
 
@@ -123,7 +123,7 @@ Known defects and coverage gaps are written down:
 
 `payv` reads `OS/2.fsType` and refuses to embed a font whose bits forbid it,
 rather than embedding it anyway and leaving you the legal problem. Those bits
-are a foundry's machine-readable summary, not the licence — check the real one
+are a foundry's machine-readable summary, not the licence, check the real one
 for any font you did not author.
 
 ## Contributing
